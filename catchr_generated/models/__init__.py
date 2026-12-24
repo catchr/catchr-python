@@ -16,3 +16,7 @@
 from catchr_generated.models.get_identity401_response import GetIdentity401Response
 from catchr_generated.models.me import Me
 from catchr_generated.models.organization import Organization
+from catchr_generated.models.usage import Usage
+from catchr_generated.models.usage_account import UsageAccount
+from catchr_generated.models.usage_quota import UsageQuota
+from catchr_generated.models.usage_summary import UsageSummary

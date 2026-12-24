@@ -12,3 +12,6 @@ class Catchr:
 
     def me(self) -> api.Me:
         return api.OrganizationApi(self._client).get_identity(_request_timeout=30)
+
+    def usage(self) -> api.Usage:
+        return api.OrganizationApi(self._client).get_usage(_request_timeout=30)

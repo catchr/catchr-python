@@ -31,6 +31,10 @@ __all__ = [
     "GetIdentity401Response",
     "Me",
     "Organization",
+    "Usage",
+    "UsageAccount",
+    "UsageQuota",
+    "UsageSummary",
 ]
 
 # import apis into sdk package
@@ -51,3 +55,7 @@ from catchr_generated.exceptions import ApiException as ApiException
 from catchr_generated.models.get_identity401_response import GetIdentity401Response as GetIdentity401Response
 from catchr_generated.models.me import Me as Me
 from catchr_generated.models.organization import Organization as Organization
+from catchr_generated.models.usage import Usage as Usage
+from catchr_generated.models.usage_account import UsageAccount as UsageAccount
+from catchr_generated.models.usage_quota import UsageQuota as UsageQuota
+from catchr_generated.models.usage_summary import UsageSummary as UsageSummary
