@@ -13,9 +13,14 @@ catchr_generated/models/__init__.py
 catchr_generated/models/get_identity401_response.py
 catchr_generated/models/me.py
 catchr_generated/models/organization.py
+catchr_generated/models/usage.py
+catchr_generated/models/usage_account.py
+catchr_generated/models/usage_quota.py
+catchr_generated/models/usage_summary.py
 catchr_generated/py.typed
 catchr_generated/rest.py
 me.py
 openapi.json
 pyproject.toml
+usage.json
 verify.py
