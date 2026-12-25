@@ -18,6 +18,7 @@ __version__ = "0.1.0"
 
 # Define package exports
 __all__ = [
+    "ConnectorsApi",
     "OrganizationApi",
     "ApiResponse",
     "ApiClient",
@@ -28,9 +29,26 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "ActionCapability",
+    "ActionDefinition",
+    "Connector",
+    "ConnectorAction",
+    "ConnectorActions",
+    "ConnectorCapabilities",
+    "ConnectorDestination",
+    "ConnectorField",
+    "ConnectorFieldDetail",
+    "ConnectorFields",
+    "ConnectorList",
+    "ConnectorOption",
+    "ConnectorSummary",
+    "DestinationCapability",
+    "FieldPagination",
     "GetIdentity401Response",
     "Me",
+    "OptionChoice",
     "Organization",
+    "SourceCapability",
     "Usage",
     "UsageAccount",
     "UsageQuota",
@@ -38,6 +56,7 @@ __all__ = [
 ]
 
 # import apis into sdk package
+from catchr_generated.api.connectors_api import ConnectorsApi as ConnectorsApi
 from catchr_generated.api.organization_api import OrganizationApi as OrganizationApi
 
 # import ApiClient
@@ -52,9 +71,26 @@ from catchr_generated.exceptions import ApiAttributeError as ApiAttributeError
 from catchr_generated.exceptions import ApiException as ApiException
 
 # import models into sdk package
+from catchr_generated.models.action_capability import ActionCapability as ActionCapability
+from catchr_generated.models.action_definition import ActionDefinition as ActionDefinition
+from catchr_generated.models.connector import Connector as Connector
+from catchr_generated.models.connector_action import ConnectorAction as ConnectorAction
+from catchr_generated.models.connector_actions import ConnectorActions as ConnectorActions
+from catchr_generated.models.connector_capabilities import ConnectorCapabilities as ConnectorCapabilities
+from catchr_generated.models.connector_destination import ConnectorDestination as ConnectorDestination
+from catchr_generated.models.connector_field import ConnectorField as ConnectorField
+from catchr_generated.models.connector_field_detail import ConnectorFieldDetail as ConnectorFieldDetail
+from catchr_generated.models.connector_fields import ConnectorFields as ConnectorFields
+from catchr_generated.models.connector_list import ConnectorList as ConnectorList
+from catchr_generated.models.connector_option import ConnectorOption as ConnectorOption
+from catchr_generated.models.connector_summary import ConnectorSummary as ConnectorSummary
+from catchr_generated.models.destination_capability import DestinationCapability as DestinationCapability
+from catchr_generated.models.field_pagination import FieldPagination as FieldPagination
 from catchr_generated.models.get_identity401_response import GetIdentity401Response as GetIdentity401Response
 from catchr_generated.models.me import Me as Me
+from catchr_generated.models.option_choice import OptionChoice as OptionChoice
 from catchr_generated.models.organization import Organization as Organization
+from catchr_generated.models.source_capability import SourceCapability as SourceCapability
 from catchr_generated.models.usage import Usage as Usage
 from catchr_generated.models.usage_account import UsageAccount as UsageAccount
 from catchr_generated.models.usage_quota import UsageQuota as UsageQuota

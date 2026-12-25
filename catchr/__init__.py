@@ -10,6 +10,27 @@ class Catchr:
         config = api.Configuration(host=base_url.rstrip("/"), access_token=api_key)
         self._client = api.ApiClient(config)
 
+    def list_connectors(self, category: str | None = None, capability: str | None = None) -> api.ConnectorList:
+        return api.ConnectorsApi(self._client).list_connectors(category, capability, _request_timeout=30)
+
+    def get_connector(self, platform: str) -> api.Connector:
+        return api.ConnectorsApi(self._client).get_connector(platform, _request_timeout=30)
+
+    def list_connector_actions(self, platform: str) -> api.ConnectorActions:
+        return api.ConnectorsApi(self._client).list_connector_actions(platform, _request_timeout=30)
+
+    def get_connector_action(self, platform: str, id: str) -> api.ConnectorAction:
+        return api.ConnectorsApi(self._client).get_connector_action(platform, id, _request_timeout=30)
+
+    def get_connector_destination(self, platform: str) -> api.ConnectorDestination:
+        return api.ConnectorsApi(self._client).get_connector_destination(platform, _request_timeout=30)
+
+    def list_connector_fields(self, platform: str, kind: str | None = None, search: str | None = None, group: str | None = None, origin: str | None = None, limit: int | None = None, cursor: str | None = None, source_id: str | None = None, account_id: str | None = None, options: dict[str, str | bool | int | float | list[str]] | None = None) -> api.ConnectorFields:
+        return api.ConnectorsApi(self._client).list_connector_fields(platform, kind, search, group, origin, limit, cursor, source_id, account_id, options, _request_timeout=30)
+
+    def get_connector_field(self, platform: str, id: str, source_id: str | None = None, account_id: str | None = None, options: dict[str, str | bool | int | float | list[str]] | None = None) -> api.ConnectorFieldDetail:
+        return api.ConnectorsApi(self._client).get_connector_field(platform, id, source_id, account_id, options, _request_timeout=30)
+
     def me(self) -> api.Me:
         return api.OrganizationApi(self._client).get_identity(_request_timeout=30)
 
