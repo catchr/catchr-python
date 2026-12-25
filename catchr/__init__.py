@@ -10,6 +10,12 @@ class Catchr:
         config = api.Configuration(host=base_url.rstrip("/"), access_token=api_key)
         self._client = api.ApiClient(config)
 
+    def list_accounts(self, platform: str | None = None, scope: str | None = None, search: str | None = None, limit: int | None = None, cursor: str | None = None) -> api.AccountList:
+        return api.AccountsApi(self._client).list_accounts(platform, scope, search, limit, cursor, _request_timeout=30)
+
+    def get_account(self, platform: str, id: str) -> api.Account:
+        return api.AccountsApi(self._client).get_account(platform, id, _request_timeout=30)
+
     def list_connectors(self, category: str | None = None, capability: str | None = None) -> api.ConnectorList:
         return api.ConnectorsApi(self._client).list_connectors(category, capability, _request_timeout=30)
 
@@ -31,8 +37,23 @@ class Catchr:
     def get_connector_field(self, platform: str, id: str, source_id: str | None = None, account_id: str | None = None, options: dict[str, str | bool | int | float | list[str]] | None = None) -> api.ConnectorFieldDetail:
         return api.ConnectorsApi(self._client).get_connector_field(platform, id, source_id, account_id, options, _request_timeout=30)
 
+    def list_destinations(self, platform: str | None = None, limit: int | None = None, cursor: str | None = None) -> api.DestinationList:
+        return api.DestinationsApi(self._client).list_destinations(platform, limit, cursor, _request_timeout=30)
+
+    def get_destination(self, id: str) -> api.Destination:
+        return api.DestinationsApi(self._client).get_destination(id, _request_timeout=30)
+
     def me(self) -> api.Me:
         return api.OrganizationApi(self._client).get_identity(_request_timeout=30)
 
     def usage(self) -> api.Usage:
         return api.OrganizationApi(self._client).get_usage(_request_timeout=30)
+
+    def list_sources(self, platform: str | None = None, status: str | None = None, include: str | None = None, limit: int | None = None, cursor: str | None = None) -> api.SourceList:
+        return api.SourcesApi(self._client).list_sources(platform, status, include, limit, cursor, _request_timeout=30)
+
+    def get_source(self, id: str, include: str | None = None) -> api.Source:
+        return api.SourcesApi(self._client).get_source(id, include, _request_timeout=30)
+
+    def list_source_accounts(self, id: str, scope: str | None = None, search: str | None = None, limit: int | None = None, cursor: str | None = None) -> api.AccountList:
+        return api.SourcesApi(self._client).list_source_accounts(id, scope, search, limit, cursor, _request_timeout=30)

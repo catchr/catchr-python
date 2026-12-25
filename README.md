@@ -2,12 +2,32 @@
 
 Private preview of the Catchr public API. Build from this checkout with `python -m pip install .`.
 
-## Discover connectors and check organization usage
+## Discover connectors, inspect inventory and check organization usage
 
 Supply `CATCHR_API_KEY` through your environment or secret manager. Keep the key
 out of source control and browser code. Use a server with Catchr public API v1
 enabled. Run each example separately. The lookup for an unknown action
 demonstrates HTTP 404.
+
+### GET /v1/accounts – List accounts across sources grouped by platform and account ID
+
+~~~python
+import os
+from catchr import Catchr
+
+client = Catchr(api_key=os.environ["CATCHR_API_KEY"])
+print(client.list_accounts(scope="available", platform="facebook-ads").model_dump_json(by_alias=True))
+~~~
+
+### GET /v1/accounts/{platform}/{id} – Get one account and its source activations
+
+~~~python
+import os
+from catchr import Catchr
+
+client = Catchr(api_key=os.environ["CATCHR_API_KEY"])
+print(client.get_account("facebook-ads", "act_111").model_dump_json(by_alias=True))
+~~~
 
 ### GET /v1/connectors – List available connectors
 
@@ -79,6 +99,26 @@ client = Catchr(api_key=os.environ["CATCHR_API_KEY"])
 print(client.get_connector_field("shopify", "customer/city").model_dump_json(by_alias=True))
 ~~~
 
+### GET /v1/destinations – List configured export destinations
+
+~~~python
+import os
+from catchr import Catchr
+
+client = Catchr(api_key=os.environ["CATCHR_API_KEY"])
+print(client.list_destinations(platform="big-query").model_dump_json(by_alias=True))
+~~~
+
+### GET /v1/destinations/{id} – Inspect a destination and its public settings
+
+~~~python
+import os
+from catchr import Catchr
+
+client = Catchr(api_key=os.environ["CATCHR_API_KEY"])
+print(client.get_destination("1").model_dump_json(by_alias=True))
+~~~
+
 ### GET /v1/me – Identify the organization associated with the API key
 
 ~~~python
@@ -97,6 +137,36 @@ from catchr import Catchr
 
 client = Catchr(api_key=os.environ["CATCHR_API_KEY"])
 print(client.usage().model_dump_json(by_alias=True))
+~~~
+
+### GET /v1/sources – List configured sources and account counts
+
+~~~python
+import os
+from catchr import Catchr
+
+client = Catchr(api_key=os.environ["CATCHR_API_KEY"])
+print(client.list_sources(include="accounts").model_dump_json(by_alias=True))
+~~~
+
+### GET /v1/sources/{id} – Inspect a configured source
+
+~~~python
+import os
+from catchr import Catchr
+
+client = Catchr(api_key=os.environ["CATCHR_API_KEY"])
+print(client.get_source("1", include="accounts").model_dump_json(by_alias=True))
+~~~
+
+### GET /v1/sources/{id}/accounts – List accounts with activation relative to one source
+
+~~~python
+import os
+from catchr import Catchr
+
+client = Catchr(api_key=os.environ["CATCHR_API_KEY"])
+print(client.list_source_accounts("1", scope="inactive").model_dump_json(by_alias=True))
 ~~~
 
 The identity response contains an organization with a string ID and a name.
@@ -120,4 +190,4 @@ No real credentials are required.
 
 Generated from Catchr public OpenAPI 1.0.0 by Atome.
 Submit changes to the generation templates there. The bundled contract SHA-256 is
-`3a0e5a5f946de23e78aa6e54f07ef5bce6347b277067693ff1c81f8df2c2d782`.
+`189fd98658d565f3f4cfa8d8a9720746c88b587878c83d56e06d7c0a3a51c434`.

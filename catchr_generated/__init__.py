@@ -18,8 +18,11 @@ __version__ = "0.1.0"
 
 # Define package exports
 __all__ = [
+    "AccountsApi",
     "ConnectorsApi",
+    "DestinationsApi",
     "OrganizationApi",
+    "SourcesApi",
     "ApiResponse",
     "ApiClient",
     "Configuration",
@@ -29,6 +32,10 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "Account",
+    "AccountCounts",
+    "AccountList",
+    "AccountSource",
     "ActionCapability",
     "ActionDefinition",
     "Connector",
@@ -42,13 +49,17 @@ __all__ = [
     "ConnectorList",
     "ConnectorOption",
     "ConnectorSummary",
+    "Destination",
     "DestinationCapability",
+    "DestinationList",
     "FieldPagination",
     "GetIdentity401Response",
     "Me",
     "OptionChoice",
     "Organization",
+    "Source",
     "SourceCapability",
+    "SourceList",
     "Usage",
     "UsageAccount",
     "UsageQuota",
@@ -56,8 +67,11 @@ __all__ = [
 ]
 
 # import apis into sdk package
+from catchr_generated.api.accounts_api import AccountsApi as AccountsApi
 from catchr_generated.api.connectors_api import ConnectorsApi as ConnectorsApi
+from catchr_generated.api.destinations_api import DestinationsApi as DestinationsApi
 from catchr_generated.api.organization_api import OrganizationApi as OrganizationApi
+from catchr_generated.api.sources_api import SourcesApi as SourcesApi
 
 # import ApiClient
 from catchr_generated.api_response import ApiResponse as ApiResponse
@@ -71,6 +85,10 @@ from catchr_generated.exceptions import ApiAttributeError as ApiAttributeError
 from catchr_generated.exceptions import ApiException as ApiException
 
 # import models into sdk package
+from catchr_generated.models.account import Account as Account
+from catchr_generated.models.account_counts import AccountCounts as AccountCounts
+from catchr_generated.models.account_list import AccountList as AccountList
+from catchr_generated.models.account_source import AccountSource as AccountSource
 from catchr_generated.models.action_capability import ActionCapability as ActionCapability
 from catchr_generated.models.action_definition import ActionDefinition as ActionDefinition
 from catchr_generated.models.connector import Connector as Connector
@@ -84,13 +102,17 @@ from catchr_generated.models.connector_fields import ConnectorFields as Connecto
 from catchr_generated.models.connector_list import ConnectorList as ConnectorList
 from catchr_generated.models.connector_option import ConnectorOption as ConnectorOption
 from catchr_generated.models.connector_summary import ConnectorSummary as ConnectorSummary
+from catchr_generated.models.destination import Destination as Destination
 from catchr_generated.models.destination_capability import DestinationCapability as DestinationCapability
+from catchr_generated.models.destination_list import DestinationList as DestinationList
 from catchr_generated.models.field_pagination import FieldPagination as FieldPagination
 from catchr_generated.models.get_identity401_response import GetIdentity401Response as GetIdentity401Response
 from catchr_generated.models.me import Me as Me
 from catchr_generated.models.option_choice import OptionChoice as OptionChoice
 from catchr_generated.models.organization import Organization as Organization
+from catchr_generated.models.source import Source as Source
 from catchr_generated.models.source_capability import SourceCapability as SourceCapability
+from catchr_generated.models.source_list import SourceList as SourceList
 from catchr_generated.models.usage import Usage as Usage
 from catchr_generated.models.usage_account import UsageAccount as UsageAccount
 from catchr_generated.models.usage_quota import UsageQuota as UsageQuota
