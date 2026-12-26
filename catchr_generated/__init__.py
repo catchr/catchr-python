@@ -22,6 +22,7 @@ __all__ = [
     "ConnectorsApi",
     "DestinationsApi",
     "OrganizationApi",
+    "QueryApi",
     "SourcesApi",
     "ApiResponse",
     "ApiClient",
@@ -57,6 +58,9 @@ __all__ = [
     "Me",
     "OptionChoice",
     "Organization",
+    "Query",
+    "QueryAccount",
+    "QueryFilter",
     "Source",
     "SourceCapability",
     "SourceList",
@@ -71,6 +75,7 @@ from catchr_generated.api.accounts_api import AccountsApi as AccountsApi
 from catchr_generated.api.connectors_api import ConnectorsApi as ConnectorsApi
 from catchr_generated.api.destinations_api import DestinationsApi as DestinationsApi
 from catchr_generated.api.organization_api import OrganizationApi as OrganizationApi
+from catchr_generated.api.query_api import QueryApi as QueryApi
 from catchr_generated.api.sources_api import SourcesApi as SourcesApi
 
 # import ApiClient
@@ -110,6 +115,9 @@ from catchr_generated.models.get_identity401_response import GetIdentity401Respo
 from catchr_generated.models.me import Me as Me
 from catchr_generated.models.option_choice import OptionChoice as OptionChoice
 from catchr_generated.models.organization import Organization as Organization
+from catchr_generated.models.query import Query as Query
+from catchr_generated.models.query_account import QueryAccount as QueryAccount
+from catchr_generated.models.query_filter import QueryFilter as QueryFilter
 from catchr_generated.models.source import Source as Source
 from catchr_generated.models.source_capability import SourceCapability as SourceCapability
 from catchr_generated.models.source_list import SourceList as SourceList

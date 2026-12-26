@@ -139,6 +139,16 @@ client = Catchr(api_key=os.environ["CATCHR_API_KEY"])
 print(client.usage().model_dump_json(by_alias=True))
 ~~~
 
+### POST /v1/query – Query one or more accounts as JSON or CSV
+
+~~~python
+import os
+from catchr import Catchr
+
+client = Catchr(api_key=os.environ["CATCHR_API_KEY"])
+print(client.query({'platform': 'facebook-ads', 'accounts': [{'id': 'act_111', 'source_id': '1'}], 'date': 'LAST_7_DAYS', 'fields': ['campaign_name', 'clicks'], 'filters': [{'field': 'clicks', 'type': 'greater_than', 'value': 0}], 'format': 'json'}))
+~~~
+
 ### GET /v1/sources – List configured sources and account counts
 
 ~~~python
@@ -190,4 +200,4 @@ No real credentials are required.
 
 Generated from Catchr public OpenAPI 1.0.0 by Atome.
 Submit changes to the generation templates there. The bundled contract SHA-256 is
-`189fd98658d565f3f4cfa8d8a9720746c88b587878c83d56e06d7c0a3a51c434`.
+`0a8e0bb0e5edfaacc60b8b041e420fdc4ed4e544794ce0d5e5e7e0a3640b959d`.

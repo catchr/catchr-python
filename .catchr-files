@@ -8,6 +8,7 @@ catchr_generated/api/accounts_api.py
 catchr_generated/api/connectors_api.py
 catchr_generated/api/destinations_api.py
 catchr_generated/api/organization_api.py
+catchr_generated/api/query_api.py
 catchr_generated/api/sources_api.py
 catchr_generated/api_client.py
 catchr_generated/api_response.py
@@ -39,6 +40,9 @@ catchr_generated/models/get_identity401_response.py
 catchr_generated/models/me.py
 catchr_generated/models/option_choice.py
 catchr_generated/models/organization.py
+catchr_generated/models/query.py
+catchr_generated/models/query_account.py
+catchr_generated/models/query_filter.py
 catchr_generated/models/source.py
 catchr_generated/models/source_capability.py
 catchr_generated/models/source_list.py
@@ -53,5 +57,6 @@ inventory.json
 me.py
 openapi.json
 pyproject.toml
+query.json
 usage.json
 verify.py

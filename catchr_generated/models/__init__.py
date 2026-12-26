@@ -38,6 +38,9 @@ from catchr_generated.models.get_identity401_response import GetIdentity401Respo
 from catchr_generated.models.me import Me
 from catchr_generated.models.option_choice import OptionChoice
 from catchr_generated.models.organization import Organization
+from catchr_generated.models.query import Query
+from catchr_generated.models.query_account import QueryAccount
+from catchr_generated.models.query_filter import QueryFilter
 from catchr_generated.models.source import Source
 from catchr_generated.models.source_capability import SourceCapability
 from catchr_generated.models.source_list import SourceList

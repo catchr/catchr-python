@@ -1,14 +1,25 @@
 """Typed Catchr client."""
+import json
+from typing import Any
 import catchr_generated as api
+from catchr_generated import Query, QueryAccount, QueryFilter
 from catchr_generated.exceptions import ApiException
 
-__all__ = ["Catchr", "ApiException"]
+__all__ = ["Catchr", "ApiException", "Query", "QueryAccount", "QueryFilter"]
 
 
 class Catchr:
     def __init__(self, api_key: str, base_url: str = "https://api.catchr.io/v1"):
         config = api.Configuration(host=base_url.rstrip("/"), access_token=api_key)
         self._client = api.ApiClient(config)
+
+    def query(self, body: Query | dict[str, Any]) -> list[dict[str, Any]] | str:
+        request = body if isinstance(body, Query) else Query.model_validate(body)
+        response = api.QueryApi(self._client).run_query_without_preload_content(request, _request_timeout=30)
+        content = response.read()
+        if response.status != 200:
+            raise ApiException(status=response.status, reason=response.reason)
+        return content.decode("utf-8") if request.format == "csv" else json.loads(content)
 
     def list_accounts(self, platform: str | None = None, scope: str | None = None, search: str | None = None, limit: int | None = None, cursor: str | None = None) -> api.AccountList:
         return api.AccountsApi(self._client).list_accounts(platform, scope, search, limit, cursor, _request_timeout=30)
