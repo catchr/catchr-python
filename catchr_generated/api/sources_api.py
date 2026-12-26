@@ -99,9 +99,9 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '400': None,
-            '401': None,
-            '404': None,
+            '400': "ListAccounts400Response",
+            '401': "ListAccounts401Response",
+            '404': "ListAccounts400Response",
             '200': "Source",
         }
         response_data = self.api_client.call_api(
@@ -173,9 +173,9 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '400': None,
-            '401': None,
-            '404': None,
+            '400': "ListAccounts400Response",
+            '401': "ListAccounts401Response",
+            '404': "ListAccounts400Response",
             '200': "Source",
         }
         response_data = self.api_client.call_api(
@@ -247,9 +247,9 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '400': None,
-            '401': None,
-            '404': None,
+            '400': "ListAccounts400Response",
+            '401': "ListAccounts401Response",
+            '404': "ListAccounts400Response",
             '200': "Source",
         }
         response_data = self.api_client.call_api(
@@ -300,6 +300,7 @@ class SourcesApi:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
+                    'application/problem+json',
                     'application/json'
                 ]
             )
@@ -398,10 +399,10 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '400': None,
-            '401': None,
-            '404': None,
-            '502': None,
+            '400': "ListAccounts400Response",
+            '401': "ListAccounts401Response",
+            '404': "ListAccounts400Response",
+            '502': "ListAccounts400Response",
             '200': "AccountList",
         }
         response_data = self.api_client.call_api(
@@ -485,10 +486,10 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '400': None,
-            '401': None,
-            '404': None,
-            '502': None,
+            '400': "ListAccounts400Response",
+            '401': "ListAccounts401Response",
+            '404': "ListAccounts400Response",
+            '502': "ListAccounts400Response",
             '200': "AccountList",
         }
         response_data = self.api_client.call_api(
@@ -572,10 +573,10 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '400': None,
-            '401': None,
-            '404': None,
-            '502': None,
+            '400': "ListAccounts400Response",
+            '401': "ListAccounts401Response",
+            '404': "ListAccounts400Response",
+            '502': "ListAccounts400Response",
             '200': "AccountList",
         }
         response_data = self.api_client.call_api(
@@ -641,6 +642,7 @@ class SourcesApi:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
+                    'application/problem+json',
                     'application/json'
                 ]
             )
@@ -739,8 +741,8 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '400': None,
-            '401': None,
+            '400': "ListAccounts400Response",
+            '401': "ListAccounts401Response",
             '200': "SourceList",
         }
         response_data = self.api_client.call_api(
@@ -824,8 +826,8 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '400': None,
-            '401': None,
+            '400': "ListAccounts400Response",
+            '401': "ListAccounts401Response",
             '200': "SourceList",
         }
         response_data = self.api_client.call_api(
@@ -909,8 +911,8 @@ class SourcesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '400': None,
-            '401': None,
+            '400': "ListAccounts400Response",
+            '401': "ListAccounts401Response",
             '200': "SourceList",
         }
         response_data = self.api_client.call_api(
@@ -978,6 +980,7 @@ class SourcesApi:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
+                    'application/problem+json',
                     'application/json'
                 ]
             )

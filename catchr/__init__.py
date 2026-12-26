@@ -11,7 +11,9 @@ __all__ = ["Catchr", "ApiException", "Query", "QueryAccount", "QueryFilter"]
 class Catchr:
     def __init__(self, api_key: str, base_url: str = "https://api.catchr.io/v1"):
         config = api.Configuration(host=base_url.rstrip("/"), access_token=api_key)
-        self._client = api.ApiClient(config)
+        # The generator may pick application/problem+json from an error response.
+        # Successful requests negotiate JSON. The query body selects CSV explicitly.
+        self._client = api.ApiClient(config, header_name="Accept", header_value="application/json")
 
     def query(self, body: Query | dict[str, Any]) -> list[dict[str, Any]] | str:
         request = body if isinstance(body, Query) else Query.model_validate(body)

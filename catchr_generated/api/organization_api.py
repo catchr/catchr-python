@@ -87,7 +87,7 @@ class OrganizationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '401': "GetIdentity401Response",
+            '401': "ListAccounts401Response",
             '200': "Me",
         }
         response_data = self.api_client.call_api(
@@ -151,7 +151,7 @@ class OrganizationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '401': "GetIdentity401Response",
+            '401': "ListAccounts401Response",
             '200': "Me",
         }
         response_data = self.api_client.call_api(
@@ -215,7 +215,7 @@ class OrganizationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '401': "GetIdentity401Response",
+            '401': "ListAccounts401Response",
             '200': "Me",
         }
         response_data = self.api_client.call_api(
@@ -336,7 +336,7 @@ class OrganizationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '401': "GetIdentity401Response",
+            '401': "ListAccounts401Response",
             '200': "Usage",
         }
         response_data = self.api_client.call_api(
@@ -400,7 +400,7 @@ class OrganizationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '401': "GetIdentity401Response",
+            '401': "ListAccounts401Response",
             '200': "Usage",
         }
         response_data = self.api_client.call_api(
@@ -464,7 +464,7 @@ class OrganizationApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '401': "GetIdentity401Response",
+            '401': "ListAccounts401Response",
             '200': "Usage",
         }
         response_data = self.api_client.call_api(

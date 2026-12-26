@@ -36,7 +36,8 @@ catchr_generated/models/destination.py
 catchr_generated/models/destination_capability.py
 catchr_generated/models/destination_list.py
 catchr_generated/models/field_pagination.py
-catchr_generated/models/get_identity401_response.py
+catchr_generated/models/list_accounts400_response.py
+catchr_generated/models/list_accounts401_response.py
 catchr_generated/models/me.py
 catchr_generated/models/option_choice.py
 catchr_generated/models/organization.py

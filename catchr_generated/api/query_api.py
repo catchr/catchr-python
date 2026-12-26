@@ -94,12 +94,12 @@ class QueryApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Dict[str, object]]",
-            '400': None,
-            '401': None,
-            '403': None,
-            '404': None,
-            '422': None,
-            '502': None,
+            '400': "ListAccounts400Response",
+            '401': "ListAccounts401Response",
+            '403': "ListAccounts400Response",
+            '404': "ListAccounts400Response",
+            '422': "ListAccounts400Response",
+            '502': "ListAccounts400Response",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -167,12 +167,12 @@ class QueryApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Dict[str, object]]",
-            '400': None,
-            '401': None,
-            '403': None,
-            '404': None,
-            '422': None,
-            '502': None,
+            '400': "ListAccounts400Response",
+            '401': "ListAccounts401Response",
+            '403': "ListAccounts400Response",
+            '404': "ListAccounts400Response",
+            '422': "ListAccounts400Response",
+            '502': "ListAccounts400Response",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -240,12 +240,12 @@ class QueryApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Dict[str, object]]",
-            '400': None,
-            '401': None,
-            '403': None,
-            '404': None,
-            '422': None,
-            '502': None,
+            '400': "ListAccounts400Response",
+            '401': "ListAccounts401Response",
+            '403': "ListAccounts400Response",
+            '404': "ListAccounts400Response",
+            '422': "ListAccounts400Response",
+            '502': "ListAccounts400Response",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -291,7 +291,8 @@ class QueryApi:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json',
-                    'text/csv'
+                    'text/csv',
+                    'application/problem+json'
                 ]
             )
 
