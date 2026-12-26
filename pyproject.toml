@@ -5,9 +5,15 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "catchr"
 version = "0.1.0"
+license = {file = "LICENSE"}
+readme = "README.md"
 description = "Catchr public API client"
 requires-python = ">=3.10"
 dependencies = ["urllib3>=2.1,<3", "python-dateutil>=2.8", "pydantic>=2,<3", "typing-extensions>=4.7"]
 
 [tool.setuptools.packages.find]
 include = ["catchr", "catchr_generated*"]
+
+[project.urls]
+Documentation = "https://docs.catchr.io/api/"
+Repository = "https://github.com/catchr/catchr-python"
