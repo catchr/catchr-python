@@ -1,5 +1,7 @@
 """Typed Catchr client."""
 import json
+from urllib.parse import quote, urlencode
+import urllib3
 from typing import Any
 import catchr_generated as api
 from catchr_generated import Query, QueryAccount, QueryFilter, UnifiedField, UnifiedFieldList, UnifiedFields, UnifiedQuery
@@ -18,13 +20,7 @@ class Catchr:
         # Successful requests negotiate JSON. The query body selects CSV explicitly.
         self._client = api.ApiClient(config, header_name="Accept", header_value="application/json")
 
-    def query(self, body: Query | dict[str, Any]) -> list[dict[str, Any]] | str:
-        request = body if isinstance(body, Query) else Query.model_validate(body)
-        response = api.AnalyticsApi(self._client).run_query_without_preload_content(request, _request_timeout=30)
-        content = response.read()
-        if response.status != 200:
-            raise ApiException(status=response.status, reason=response.reason)
-        return content.decode("utf-8") if request.format == "csv" else json.loads(content)
+        self.analytics = Analytics(self._client, base_url.rstrip("/"), api_key)
 
     def unified_query(self, body: UnifiedQuery | dict[str, Any]) -> list[dict[str, Any]] | str:
         request = body if isinstance(body, UnifiedQuery) else UnifiedQuery.model_validate(body)
@@ -85,3 +81,82 @@ class Catchr:
 
     def list_source_accounts(self, id: str, scope: str | None = None, search: str | None = None, limit: int | None = None, cursor: str | None = None) -> api.AccountList:
         return api.SourcesApi(self._client).list_source_accounts(id, scope, search, limit, cursor, _request_timeout=30)
+
+class Analytics:
+    def __init__(self, client, base, key):
+        self._client = client
+        pool = urllib3.PoolManager()
+
+        def send(method, path, body=None, headers=None, params=None):
+            url = base + path + ("?" + urlencode(params) if params else "")
+            response = pool.request(method, url, json=body, timeout=30, redirect=False, retries=False,
+                                    headers={"Authorization": "Bearer " + key, **(headers or {})})
+            if not 200 <= response.status < 300:
+                raise ApiException(status=response.status, reason=response.reason)
+            return None if response.status == 204 else response.json()
+
+        self.custom_fields = CustomFields(send)
+
+    def query(self, body: Query | dict[str, Any]) -> list[dict[str, Any]] | str:
+        request = body if isinstance(body, Query) else Query.model_validate(body)
+        response = api.AnalyticsApi(self._client).run_query_without_preload_content(request, _request_timeout=30)
+        content = response.read()
+        if response.status != 200:
+            raise ApiException(status=response.status, reason=response.reason)
+        return content.decode("utf-8") if request.format == "csv" else json.loads(content)
+
+
+class CustomFields:
+    def __init__(self, send):
+        self._send = send
+        self.expressions = Expressions(send)
+        self.functions = Functions(send)
+
+    def list(self, params: dict[str, Any] | None = None) -> dict[str, Any] | None:
+        return self._send('GET', '/analytics/custom-fields', params=params)
+
+    def create(self, body: dict[str, Any], idempotency_key: str) -> dict[str, Any] | None:
+        return self._send('POST', '/analytics/custom-fields', body=body, headers={'Idempotency-Key': idempotency_key})
+
+    def get(self, id: str) -> dict[str, Any] | None:
+        return self._send('GET', f"/analytics/custom-fields/{quote(id, safe='')}")
+
+    def update(self, id: str, body: dict[str, Any]) -> dict[str, Any] | None:
+        return self._send('PUT', f"/analytics/custom-fields/{quote(id, safe='')}", body=body)
+
+    def delete(self, id: str, if_match: str) -> dict[str, Any] | None:
+        return self._send('DELETE', f"/analytics/custom-fields/{quote(id, safe='')}", headers={'If-Match': if_match})
+
+    def archive(self, id: str, body: dict[str, Any]) -> dict[str, Any] | None:
+        return self._send('POST', f"/analytics/custom-fields/{quote(id, safe='')}/archive", body=body)
+
+    def dependencies(self, id: str) -> dict[str, Any] | None:
+        return self._send('GET', f"/analytics/custom-fields/{quote(id, safe='')}/dependencies")
+
+    def unarchive(self, id: str, body: dict[str, Any]) -> dict[str, Any] | None:
+        return self._send('POST', f"/analytics/custom-fields/{quote(id, safe='')}/unarchive", body=body)
+
+
+class Expressions:
+    def __init__(self, send):
+        self._send = send
+
+    def format(self, body: dict[str, Any]) -> dict[str, Any] | None:
+        return self._send('POST', '/analytics/custom-fields/expressions/format', body=body)
+
+    def parse(self, body: dict[str, Any]) -> dict[str, Any] | None:
+        return self._send('POST', '/analytics/custom-fields/expressions/parse', body=body)
+
+    def preview(self, body: dict[str, Any]) -> dict[str, Any] | None:
+        return self._send('POST', '/analytics/custom-fields/expressions/preview', body=body)
+
+    def validate(self, body: dict[str, Any]) -> dict[str, Any] | None:
+        return self._send('POST', '/analytics/custom-fields/expressions/validate', body=body)
+
+
+class Functions:
+    def __init__(self, send):
+        self._send = send
+
+    def list(self, ) -> dict[str, Any] | None:
+        return self._send('GET', '/analytics/custom-fields/functions')

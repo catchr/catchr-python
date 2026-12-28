@@ -32,7 +32,7 @@ class Query(BaseModel):
     platform: StrictStr = Field(description="One source platform ID from GET /connectors, such as facebook-ads. All accounts must use this platform.")
     accounts: Annotated[List[QueryAccount], Field(min_length=1)] = Field(description="One or more accessible account and source pairs. Rows are appended in request order. Include the account ID field to distinguish accounts.")
     format: Optional[StrictStr] = Field(default='json', description="Return a JSON array by default, or UTF-8 CSV with a header row. Empty results return an empty array or the CSV header alone.")
-    fields: Optional[List[StrictStr]] = Field(default=None, description="Ordered field IDs from the connector catalogue. Use this list alone to infer roles. Fields absent from the static catalogue are treated as dimensions.")
+    fields: Optional[List[StrictStr]] = Field(default=None, description="Ordered field IDs from the connector catalogue. Use this list alone to infer roles. Use external_field_id for saved custom fields. Other fields absent from the static catalogue are treated as dimensions.")
     dimensions: Optional[List[StrictStr]] = Field(default=None, description="Group results by these field IDs, for example campaign_name. Use alone or with metrics. Leave fields empty.")
     metrics: Optional[List[StrictStr]] = Field(default=None, description="Measure these field IDs at the selected level of detail. Use alone or with dimensions. Explicitly list dynamic metrics here. Leave fields empty.")
     filters: Optional[List[QueryFilter]] = Field(default=None, description="All filters must match the same row before aggregation (logical AND). Omit this list to keep every row.")

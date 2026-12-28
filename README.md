@@ -37,7 +37,7 @@ from pathlib import Path
 from catchr import Catchr
 
 client = Catchr(os.environ["CATCHR_API_KEY"], os.getenv("CATCHR_BASE_URL", "https://api.catchr.io/v1"))
-print(json.dumps(client.query(json.loads(Path("query.json").read_text()))))
+print(json.dumps(client.analytics.query(json.loads(Path("query.json").read_text()))))
 ~~~
 
 Example response
@@ -134,4 +134,4 @@ synthetic data. [Report security issues privately](SECURITY.md).
 Catchr distributes this SDK under the [MIT License](LICENSE).
 
 Generated from [Catchr OpenAPI 1.0.0](openapi.json).
-Contract SHA-256 `3c30550334f9638f1c018d7b8aadce9d30dc7ac61488f735e913a614af29f429`.
+Contract SHA-256 `84b06a7a7869469a3de0a4efc17024dc3ad72f43dfba5224e4e3335f40daa987`.

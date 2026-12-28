@@ -11,6 +11,8 @@ README.md
 RELEASE.md
 SECURITY.md
 VERSION
+analytics-response.json
+analytics.json
 assets/catchr.png
 catchr/__init__.py
 catchr_generated/__init__.py
@@ -80,3 +82,4 @@ unified-fields.json
 unified-query.json
 usage.json
 verify.py
+verify_analytics.py
