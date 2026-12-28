@@ -11,6 +11,7 @@ README.md
 RELEASE.md
 SECURITY.md
 VERSION
+actions.json
 analytics-response.json
 analytics.json
 assets/catchr.png
@@ -18,6 +19,7 @@ catchr/__init__.py
 catchr_generated/__init__.py
 catchr_generated/api/__init__.py
 catchr_generated/api/accounts_api.py
+catchr_generated/api/actions_api.py
 catchr_generated/api/analytics_api.py
 catchr_generated/api/connectors_api.py
 catchr_generated/api/destinations_api.py
@@ -34,6 +36,11 @@ catchr_generated/models/account_list.py
 catchr_generated/models/account_source.py
 catchr_generated/models/action_capability.py
 catchr_generated/models/action_definition.py
+catchr_generated/models/action_request.py
+catchr_generated/models/action_response.py
+catchr_generated/models/action_stage_reference.py
+catchr_generated/models/action_target.py
+catchr_generated/models/action_target_result.py
 catchr_generated/models/connector.py
 catchr_generated/models/connector_action.py
 catchr_generated/models/connector_actions.py

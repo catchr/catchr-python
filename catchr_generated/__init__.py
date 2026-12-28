@@ -14,11 +14,12 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 # Define package exports
 __all__ = [
     "AccountsApi",
+    "ActionsApi",
     "AnalyticsApi",
     "ConnectorsApi",
     "DestinationsApi",
@@ -39,6 +40,11 @@ __all__ = [
     "AccountSource",
     "ActionCapability",
     "ActionDefinition",
+    "ActionRequest",
+    "ActionResponse",
+    "ActionStageReference",
+    "ActionTarget",
+    "ActionTargetResult",
     "Connector",
     "ConnectorAction",
     "ConnectorActions",
@@ -77,6 +83,7 @@ __all__ = [
 
 # import apis into sdk package
 from catchr_generated.api.accounts_api import AccountsApi as AccountsApi
+from catchr_generated.api.actions_api import ActionsApi as ActionsApi
 from catchr_generated.api.analytics_api import AnalyticsApi as AnalyticsApi
 from catchr_generated.api.connectors_api import ConnectorsApi as ConnectorsApi
 from catchr_generated.api.destinations_api import DestinationsApi as DestinationsApi
@@ -101,6 +108,11 @@ from catchr_generated.models.account_list import AccountList as AccountList
 from catchr_generated.models.account_source import AccountSource as AccountSource
 from catchr_generated.models.action_capability import ActionCapability as ActionCapability
 from catchr_generated.models.action_definition import ActionDefinition as ActionDefinition
+from catchr_generated.models.action_request import ActionRequest as ActionRequest
+from catchr_generated.models.action_response import ActionResponse as ActionResponse
+from catchr_generated.models.action_stage_reference import ActionStageReference as ActionStageReference
+from catchr_generated.models.action_target import ActionTarget as ActionTarget
+from catchr_generated.models.action_target_result import ActionTargetResult as ActionTargetResult
 from catchr_generated.models.connector import Connector as Connector
 from catchr_generated.models.connector_action import ConnectorAction as ConnectorAction
 from catchr_generated.models.connector_actions import ConnectorActions as ConnectorActions

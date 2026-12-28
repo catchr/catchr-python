@@ -29,6 +29,7 @@ class UnifiedFields(BaseModel):
     UnifiedFields
     """ # noqa: E501
     accounts: Annotated[List[QueryAccount], Field(min_length=1)] = Field(description="Accessible active account and source pairs from GET /accounts. All accounts must share one reporting category. The source determines each platform.")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["accounts"]
 
     model_config = ConfigDict(
@@ -61,8 +62,10 @@ class UnifiedFields(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -77,6 +80,11 @@ class UnifiedFields(BaseModel):
                 if _item_accounts:
                     _items.append(_item_accounts.to_dict())
             _dict['accounts'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -91,4 +99,9 @@ class UnifiedFields(BaseModel):
         _obj = cls.model_validate({
             "accounts": [QueryAccount.from_dict(_item) for _item in obj["accounts"]] if obj.get("accounts") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj

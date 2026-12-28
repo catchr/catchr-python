@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from catchr_generated.models.connector_option import ConnectorOption
 from typing import Optional, Set
@@ -31,7 +31,15 @@ class ActionDefinition(BaseModel):
     name: StrictStr
     description: StrictStr
     parameters: List[ConnectorOption]
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "parameters"]
+    platform: StrictStr
+    version: StrictInt
+    kind: StrictStr
+    path: StrictStr
+    command: StrictStr
+    capabilities: Dict[str, Any]
+    input_schema: Dict[str, Any]
+    result_schema: Dict[str, Any]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "parameters", "platform", "version", "kind", "path", "command", "capabilities", "input_schema", "result_schema"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -94,6 +102,14 @@ class ActionDefinition(BaseModel):
             "id": obj.get("id"),
             "name": obj.get("name"),
             "description": obj.get("description"),
-            "parameters": [ConnectorOption.from_dict(_item) for _item in obj["parameters"]] if obj.get("parameters") is not None else None
+            "parameters": [ConnectorOption.from_dict(_item) for _item in obj["parameters"]] if obj.get("parameters") is not None else None,
+            "platform": obj.get("platform"),
+            "version": obj.get("version"),
+            "kind": obj.get("kind"),
+            "path": obj.get("path"),
+            "command": obj.get("command"),
+            "capabilities": obj.get("capabilities"),
+            "input_schema": obj.get("input_schema"),
+            "result_schema": obj.get("result_schema")
         })
         return _obj

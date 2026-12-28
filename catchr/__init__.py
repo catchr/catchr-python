@@ -40,6 +40,46 @@ class Catchr:
     def get_account(self, platform: str, id: str) -> api.Account:
         return api.AccountsApi(self._client).get_account(platform, id, _request_timeout=30)
 
+    def create_ads_ad(self, body: api.ActionRequest | dict[str, Any], stage: bool | None = None) -> api.ActionResponse:
+        request = body if isinstance(body, api.ActionRequest) else api.ActionRequest.model_validate(body)
+        return api.ActionsApi(self._client).create_ads_ad(request, stage=stage, _request_timeout=30)
+
+    def update_ads_budget(self, body: api.ActionRequest | dict[str, Any], stage: bool | None = None) -> api.ActionResponse:
+        request = body if isinstance(body, api.ActionRequest) else api.ActionRequest.model_validate(body)
+        return api.ActionsApi(self._client).update_ads_budget(request, stage=stage, _request_timeout=30)
+
+    def create_ads_campaign(self, body: api.ActionRequest | dict[str, Any], stage: bool | None = None) -> api.ActionResponse:
+        request = body if isinstance(body, api.ActionRequest) else api.ActionRequest.model_validate(body)
+        return api.ActionsApi(self._client).create_ads_campaign(request, stage=stage, _request_timeout=30)
+
+    def enable_ads_campaign(self, body: api.ActionRequest | dict[str, Any], stage: bool | None = None) -> api.ActionResponse:
+        request = body if isinstance(body, api.ActionRequest) else api.ActionRequest.model_validate(body)
+        return api.ActionsApi(self._client).enable_ads_campaign(request, stage=stage, _request_timeout=30)
+
+    def get_ads_campaign(self, body: api.ActionRequest | dict[str, Any]) -> api.ActionResponse:
+        request = body if isinstance(body, api.ActionRequest) else api.ActionRequest.model_validate(body)
+        return api.ActionsApi(self._client).get_ads_campaign(request, _request_timeout=30)
+
+    def list_ads_campaigns(self, body: api.ActionRequest | dict[str, Any]) -> api.ActionResponse:
+        request = body if isinstance(body, api.ActionRequest) else api.ActionRequest.model_validate(body)
+        return api.ActionsApi(self._client).list_ads_campaigns(request, _request_timeout=30)
+
+    def pause_ads_campaign(self, body: api.ActionRequest | dict[str, Any], stage: bool | None = None) -> api.ActionResponse:
+        request = body if isinstance(body, api.ActionRequest) else api.ActionRequest.model_validate(body)
+        return api.ActionsApi(self._client).pause_ads_campaign(request, stage=stage, _request_timeout=30)
+
+    def update_ads_campaign(self, body: api.ActionRequest | dict[str, Any], stage: bool | None = None) -> api.ActionResponse:
+        request = body if isinstance(body, api.ActionRequest) else api.ActionRequest.model_validate(body)
+        return api.ActionsApi(self._client).update_ads_campaign(request, stage=stage, _request_timeout=30)
+
+    def confirm_action(self, body: api.ActionStageReference | dict[str, Any]) -> api.ActionResponse:
+        request = body if isinstance(body, api.ActionStageReference) else api.ActionStageReference.model_validate(body)
+        return api.ActionsApi(self._client).confirm_action(request, _request_timeout=30)
+
+    def get_action_status(self, body: api.ActionStageReference | dict[str, Any]) -> api.ActionResponse:
+        request = body if isinstance(body, api.ActionStageReference) else api.ActionStageReference.model_validate(body)
+        return api.ActionsApi(self._client).get_action_status(request, _request_timeout=30)
+
     def list_connectors(self, category: str | None = None, capability: str | None = None) -> api.ConnectorList:
         return api.ConnectorsApi(self._client).list_connectors(category, capability, _request_timeout=30)
 

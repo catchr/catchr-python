@@ -2,6 +2,7 @@ import json
 import os
 import sys
 from catchr import Catchr, ApiException
+from catchr_generated import ActionResponse
 
 client = Catchr(os.environ["CATCHR_API_KEY"], os.environ["CATCHR_BASE_URL"])
 scenario = json.loads(os.getenv('CATCHR_SCENARIO', '{}'))
@@ -11,6 +12,16 @@ try:
         'me': client.me,
         'listAccounts': lambda: client.list_accounts(scope="available", platform="facebook-ads"),
         'getAccount': lambda: client.get_account("facebook-ads", "act_111"),
+        'createAdsAd': lambda: client.create_ads_ad({'platform': 'facebook-ads', 'source_id': '1', 'account_id': 'act_111', 'parameters': {'name': 'Example campaign', 'campaign': {'name': 'Example campaign'}, 'ad_group': {'name': 'Example campaign'}, 'budget': {'mode': 'amount', 'period': 'daily', 'money': {'amount': '100.00', 'currency': 'USD'}}, 'creative': {'headline': 'Example headline', 'body': 'Example ad copy', 'destination_url': 'https://example.com'}, 'targeting': {'countries': ['US']}}, 'platformOptions': {'special_ad_categories': [], 'budget_level': 'ad_set', 'is_adset_budget_sharing_enabled': False, 'billing_event': 'IMPRESSIONS', 'destination_type': 'WEBSITE', 'publisher_platforms': ['facebook'], 'facebook_positions': ['feed'], 'ad_format': 'SINGLE_IMAGE', 'page_id': '123456789', 'image_hash': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'call_to_action': 'LEARN_MORE'}}, stage=True),
+        'updateAdsBudget': lambda: client.update_ads_budget({'platform': 'facebook-ads', 'source_id': '1', 'account_id': 'act_111', 'parameters': {'budget_id': '42', 'money': {'amount': '100.00', 'currency': 'USD'}}, 'platformOptions': {'budget_level': 'campaign'}}, stage=True),
+        'createAdsCampaign': lambda: client.create_ads_campaign({'platform': 'facebook-ads', 'source_id': '1', 'account_id': 'act_111', 'parameters': {'name': 'Example campaign', 'budget': {'mode': 'amount', 'period': 'daily', 'money': {'amount': '100.00', 'currency': 'USD'}}}, 'platformOptions': {'special_ad_categories': [], 'budget_level': 'campaign', 'is_adset_budget_sharing_enabled': False}}, stage=True),
+        'enableAdsCampaign': lambda: client.enable_ads_campaign({'platform': 'facebook-ads', 'source_id': '1', 'account_id': 'act_111', 'parameters': {'campaign_id': '42'}}, stage=True),
+        'getAdsCampaign': lambda: client.get_ads_campaign({'platform': 'facebook-ads', 'source_id': '1', 'account_id': 'act_111', 'parameters': {'campaign_id': '42'}}),
+        'listAdsCampaigns': lambda: client.list_ads_campaigns({'platform': 'facebook-ads', 'source_id': '1', 'account_id': 'act_111'}),
+        'pauseAdsCampaign': lambda: client.pause_ads_campaign({'platform': 'facebook-ads', 'source_id': '1', 'account_id': 'act_111', 'parameters': {'campaign_id': '42'}}, stage=True),
+        'updateAdsCampaign': lambda: client.update_ads_campaign({'platform': 'facebook-ads', 'source_id': '1', 'account_id': 'act_111', 'parameters': {'campaign_id': '42', 'name': 'Example campaign'}}, stage=True),
+        'confirmAction': lambda: client.confirm_action({'stage_id': 'stg_0123456789abcdef0123456789abcdef'}),
+        'getActionStatus': lambda: client.get_action_status({'stage_id': 'stg_0123456789abcdef0123456789abcdef'}),
         'live_runQuery': lambda: client.analytics.query(scenario["body"]),
         'query_json': lambda: client.analytics.query({'platform': 'facebook-ads', 'accounts': [{'id': 'act_111', 'source_id': '1'}], 'date': 'LAST_7_DAYS', 'fields': ['campaign_name', 'clicks'], 'filters': [{'field': 'clicks', 'type': 'greater_than', 'value': 0}], 'format': 'json'}),
         'query_csv': lambda: client.analytics.query({'platform': 'facebook-ads', 'accounts': [{'id': 'act_111', 'source_id': '1'}], 'date': 'LAST_7_DAYS', 'fields': ['campaign_name', 'clicks'], 'filters': [{'field': 'clicks', 'type': 'greater_than', 'value': 0}], 'format': 'csv'}),
@@ -69,6 +80,8 @@ try:
         'integerOption': lambda: client.list_connector_fields('ahrefs', options={'result_limit': 100}),
     }
     result = requests[sys.argv[1] if sys.argv[1:] else 'me']()
-    print(json.dumps(result) if not hasattr(result, "model_dump_json") else result.model_dump_json(by_alias=True))
+    # Action envelopes omit inapplicable fields. Other resources can have explicit nulls.
+    print(json.dumps(result) if not hasattr(result, "model_dump_json") else
+          result.model_dump_json(by_alias=True, exclude_none=isinstance(result, ActionResponse)))
 except ApiException as error:
     sys.exit(str(error.status))

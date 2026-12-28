@@ -39,6 +39,7 @@ class UnifiedQuery(BaseModel):
     since: Optional[StrictStr] = Field(default=None, description="Inclusive first day for SINCE in YYYY-MM-DD. Takes precedence over start_date. The range ends today.")
     include_current_date: Optional[StrictBool] = Field(default=False, description="Extend supported historical periods through today without moving the start. LAST_7_DAYS can cover eight dates when true.")
     offset_time: Optional[StrictInt] = Field(default=1, description="Number of days, weeks, months or years for LAST_X presets. For 30 preceding days use LAST_X_DAY with 30.")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["accounts", "fields", "format", "filters", "date", "start_date", "end_date", "since", "include_current_date", "offset_time"]
 
     @field_validator('format')
@@ -91,8 +92,10 @@ class UnifiedQuery(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -114,6 +117,11 @@ class UnifiedQuery(BaseModel):
                 if _item_filters:
                     _items.append(_item_filters.to_dict())
             _dict['filters'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if start_date (nullable) is None
         # and model_fields_set contains the field
         if self.start_date is None and "start_date" in self.model_fields_set:
@@ -152,4 +160,9 @@ class UnifiedQuery(BaseModel):
             "include_current_date": obj.get("include_current_date") if obj.get("include_current_date") is not None else False,
             "offset_time": obj.get("offset_time") if obj.get("offset_time") is not None else 1
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj

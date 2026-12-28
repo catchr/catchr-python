@@ -19,6 +19,11 @@ from catchr_generated.models.account_list import AccountList
 from catchr_generated.models.account_source import AccountSource
 from catchr_generated.models.action_capability import ActionCapability
 from catchr_generated.models.action_definition import ActionDefinition
+from catchr_generated.models.action_request import ActionRequest
+from catchr_generated.models.action_response import ActionResponse
+from catchr_generated.models.action_stage_reference import ActionStageReference
+from catchr_generated.models.action_target import ActionTarget
+from catchr_generated.models.action_target_result import ActionTargetResult
 from catchr_generated.models.connector import Connector
 from catchr_generated.models.connector_action import ConnectorAction
 from catchr_generated.models.connector_actions import ConnectorActions
