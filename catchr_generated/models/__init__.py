@@ -45,6 +45,10 @@ from catchr_generated.models.query_filter import QueryFilter
 from catchr_generated.models.source import Source
 from catchr_generated.models.source_capability import SourceCapability
 from catchr_generated.models.source_list import SourceList
+from catchr_generated.models.unified_field import UnifiedField
+from catchr_generated.models.unified_field_list import UnifiedFieldList
+from catchr_generated.models.unified_fields import UnifiedFields
+from catchr_generated.models.unified_query import UnifiedQuery
 from catchr_generated.models.usage import Usage
 from catchr_generated.models.usage_account import UsageAccount
 from catchr_generated.models.usage_quota import UsageQuota

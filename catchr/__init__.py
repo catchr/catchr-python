@@ -2,10 +2,13 @@
 import json
 from typing import Any
 import catchr_generated as api
-from catchr_generated import Query, QueryAccount, QueryFilter
+from catchr_generated import Query, QueryAccount, QueryFilter, UnifiedField, UnifiedFieldList, UnifiedFields, UnifiedQuery
 from catchr_generated.exceptions import ApiException
 
-__all__ = ["Catchr", "ApiException", "Query", "QueryAccount", "QueryFilter"]
+__all__ = [
+    "Catchr", "ApiException", "Query", "QueryAccount", "QueryFilter",
+    "UnifiedQuery", "UnifiedFields", "UnifiedFieldList", "UnifiedField",
+]
 
 
 class Catchr:
@@ -17,11 +20,23 @@ class Catchr:
 
     def query(self, body: Query | dict[str, Any]) -> list[dict[str, Any]] | str:
         request = body if isinstance(body, Query) else Query.model_validate(body)
-        response = api.QueryApi(self._client).run_query_without_preload_content(request, _request_timeout=30)
+        response = api.AnalyticsApi(self._client).run_query_without_preload_content(request, _request_timeout=30)
         content = response.read()
         if response.status != 200:
             raise ApiException(status=response.status, reason=response.reason)
         return content.decode("utf-8") if request.format == "csv" else json.loads(content)
+
+    def unified_query(self, body: UnifiedQuery | dict[str, Any]) -> list[dict[str, Any]] | str:
+        request = body if isinstance(body, UnifiedQuery) else UnifiedQuery.model_validate(body)
+        response = api.AnalyticsApi(self._client).run_unified_query_without_preload_content(request, _request_timeout=30)
+        content = response.read()
+        if response.status != 200:
+            raise ApiException(status=response.status, reason=response.reason)
+        return content.decode("utf-8") if request.format == "csv" else json.loads(content)
+
+    def unified_fields(self, body: UnifiedFields | dict[str, Any]) -> UnifiedFieldList:
+        request = body if isinstance(body, UnifiedFields) else UnifiedFields.model_validate(body)
+        return api.AnalyticsApi(self._client).list_unified_fields(request, _request_timeout=30)
 
     def list_accounts(self, platform: str | None = None, scope: str | None = None, search: str | None = None, limit: int | None = None, cursor: str | None = None) -> api.AccountList:
         return api.AccountsApi(self._client).list_accounts(platform, scope, search, limit, cursor, _request_timeout=30)

@@ -16,10 +16,10 @@ catchr/__init__.py
 catchr_generated/__init__.py
 catchr_generated/api/__init__.py
 catchr_generated/api/accounts_api.py
+catchr_generated/api/analytics_api.py
 catchr_generated/api/connectors_api.py
 catchr_generated/api/destinations_api.py
 catchr_generated/api/organization_api.py
-catchr_generated/api/query_api.py
 catchr_generated/api/sources_api.py
 catchr_generated/api_client.py
 catchr_generated/api_response.py
@@ -58,6 +58,10 @@ catchr_generated/models/query_filter.py
 catchr_generated/models/source.py
 catchr_generated/models/source_capability.py
 catchr_generated/models/source_list.py
+catchr_generated/models/unified_field.py
+catchr_generated/models/unified_field_list.py
+catchr_generated/models/unified_fields.py
+catchr_generated/models/unified_query.py
 catchr_generated/models/usage.py
 catchr_generated/models/usage_account.py
 catchr_generated/models/usage_quota.py
@@ -72,5 +76,7 @@ openapi.json
 pyproject.toml
 query.json
 release.py
+unified-fields.json
+unified-query.json
 usage.json
 verify.py

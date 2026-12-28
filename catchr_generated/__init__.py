@@ -19,10 +19,10 @@ __version__ = "0.1.0"
 # Define package exports
 __all__ = [
     "AccountsApi",
+    "AnalyticsApi",
     "ConnectorsApi",
     "DestinationsApi",
     "OrganizationApi",
-    "QueryApi",
     "SourcesApi",
     "ApiResponse",
     "ApiClient",
@@ -65,6 +65,10 @@ __all__ = [
     "Source",
     "SourceCapability",
     "SourceList",
+    "UnifiedField",
+    "UnifiedFieldList",
+    "UnifiedFields",
+    "UnifiedQuery",
     "Usage",
     "UsageAccount",
     "UsageQuota",
@@ -73,10 +77,10 @@ __all__ = [
 
 # import apis into sdk package
 from catchr_generated.api.accounts_api import AccountsApi as AccountsApi
+from catchr_generated.api.analytics_api import AnalyticsApi as AnalyticsApi
 from catchr_generated.api.connectors_api import ConnectorsApi as ConnectorsApi
 from catchr_generated.api.destinations_api import DestinationsApi as DestinationsApi
 from catchr_generated.api.organization_api import OrganizationApi as OrganizationApi
-from catchr_generated.api.query_api import QueryApi as QueryApi
 from catchr_generated.api.sources_api import SourcesApi as SourcesApi
 
 # import ApiClient
@@ -123,6 +127,10 @@ from catchr_generated.models.query_filter import QueryFilter as QueryFilter
 from catchr_generated.models.source import Source as Source
 from catchr_generated.models.source_capability import SourceCapability as SourceCapability
 from catchr_generated.models.source_list import SourceList as SourceList
+from catchr_generated.models.unified_field import UnifiedField as UnifiedField
+from catchr_generated.models.unified_field_list import UnifiedFieldList as UnifiedFieldList
+from catchr_generated.models.unified_fields import UnifiedFields as UnifiedFields
+from catchr_generated.models.unified_query import UnifiedQuery as UnifiedQuery
 from catchr_generated.models.usage import Usage as Usage
 from catchr_generated.models.usage_account import UsageAccount as UsageAccount
 from catchr_generated.models.usage_quota import UsageQuota as UsageQuota
